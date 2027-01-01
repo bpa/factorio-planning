@@ -1,10 +1,10 @@
-# Factorio Planners
+# Factorio Technology Costs
 
-A React single-page app combines the technology cost planner and crafting mall planner. Technology plans include prerequisite science and research time; crafting assignments are saved separately for Base and Space Age in browser storage.
+A React single-page app calculates technology research costs, including prerequisites, science packs, and research time.
 
 ## Data And Local Development
 
-Python reads Factorio's prototype and English locale files and writes the app's static datasets to `public/data/technologies.json` and `public/data/crafting.json`. Those JSON files are source inputs for the frontend and should be committed after updating them. The generated `pages/` site is build output and is ignored by git.
+Python reads Factorio's prototype and English locale files and writes `public/data/technologies.json`. This JSON file is a source input for the frontend and should be committed after updating it. The generated `pages/` site is build output and is ignored by git.
 
 ```powershell
 python -m venv .venv
@@ -21,7 +21,6 @@ Run the parsers and JSON contract tests with:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Run the JavaScript planner contracts with `npm test`. The browser smoke test uses Playwright; install its Chromium runtime once with `npx playwright install chromium`, then run `npm run test:e2e`.
 
 Build the static site into `pages/` with `npm run build`. To publish, configure repository Settings > Pages > Build and deployment > Source as **GitHub Actions**. The workflow builds from the committed JSON and deploys `pages/`; GitHub Pages does not automatically run this React/Vite build when a branch folder is selected.
 

@@ -7,12 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests-js/*.test.js",
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@xyflow/react": "^12.4.4",
-    "glpk.js": "^5.0.0",
     "react": "latest",
     "react-dom": "latest"
   },
